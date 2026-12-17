@@ -38,6 +38,21 @@ const config: Config = {
         signal: "var(--signal)", // #E44D43 signal red
         clear: "var(--clear)", // #43866B technical green
         "clear-soft": "var(--clear-soft)",
+        // THE LINE — dark immersive experience
+        carbon: "#06080A",
+        void: "#06080A",
+        ash: "#0B100F",
+        panel: "#0B100F",
+        "panel-2": "#0E1413",
+        bone: "#EDE9E0",
+        fog: "#8B938E",
+        dim: "#5B625E",
+        glow: "#7CFFB2",
+        "glow-soft": "rgba(124,255,178,0.14)",
+        warm: "#FFB347",
+        flare: "#FF5C4D",
+        edge: "rgba(237,233,224,0.14)",
+        "edge-soft": "rgba(237,233,224,0.07)",
         // rules
         line: "var(--line)",
         "line-strong": "var(--line-strong)",
@@ -51,6 +66,7 @@ const config: Config = {
         sans: ["Inter Tight", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         tight: ["Inter Tight", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["Inter Tight", "Inter", "ui-monospace", "monospace"],
+        plex: ["IBM Plex Mono", "ui-monospace", "monospace"],
       },
       letterSpacing: {
         tightest: "-0.055em",
@@ -81,6 +97,7 @@ const config: Config = {
       },
       transitionTimingFunction: {
         engineering: "cubic-bezier(0.16, 1, 0.3, 1)",
+        expo: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       keyframes: {
         blink: {

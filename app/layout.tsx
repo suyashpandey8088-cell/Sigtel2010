@@ -13,6 +13,7 @@ import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { Cursor } from "@/components/ui/cursor";
 import { MobileCta } from "@/components/ui/mobile-cta";
 import { HideOnAdmin } from "@/components/layout/hide-on-admin";
+import { ChromeGate } from "@/components/layout/chrome-gate";
 import { Analytics } from "@/components/providers/analytics";
 import { HydrationFlag } from "@/components/providers/hydration-flag";
 import { OrganizationSchema } from "@/components/seo/organization-schema";
@@ -103,15 +104,21 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScroll>
-          <SiteHeader />
+          <ChromeGate>
+            <SiteHeader />
+          </ChromeGate>
           <main id="main">{children}</main>
           <HideOnAdmin>
-            <div className="h-[58px] md:hidden" aria-hidden />
-            <SiteFooter />
+            <ChromeGate>
+              <div className="h-[58px] md:hidden" aria-hidden />
+              <SiteFooter />
+            </ChromeGate>
           </HideOnAdmin>
         </SmoothScroll>
-        <MobileCta />
-        <Cursor />
+        <ChromeGate>
+          <MobileCta />
+          <Cursor />
+        </ChromeGate>
         <Analytics />
         <HydrationFlag />
         <OrganizationSchema />
