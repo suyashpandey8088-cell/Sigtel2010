@@ -1,81 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getStore } from "@/lib/db";
-import { Hero } from "@/components/home/hero";
-import { ChapterIntro } from "@/components/home/chapter-intro";
-import { PlateSection } from "@/components/home/plate-section";
-import { ChapterDisciplines } from "@/components/home/chapter-disciplines";
-import { ChapterProcess } from "@/components/home/chapter-process";
-import { ChapterPresence } from "@/components/home/chapter-presence";
-import { ChapterCompany } from "@/components/home/chapter-company";
-import { FinalCta } from "@/components/home/final-cta";
-import { ProjectsEditorial } from "@/components/projects/projects-editorial";
-import { RevealPlate } from "@/components/home/chapter-gallery";
-import { Ticker } from "@/components/ui/ticker";
-import { EditorialHead } from "@/components/ui/section-heading";
+import { Experience } from "@/components/experience/experience";
 
 export const revalidate = 60;
 
+export const viewport: Viewport = {
+  themeColor: "#06080A",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
-  title: "SIG-TEL — Engineering the networks that keep railways moving",
+  title: "SIG-TEL — The line never sleeps",
   description:
-    "Integrated railway signalling and telecommunications engineering: Electronic Interlocking, level crossings, axle counters, earthing, IP-MPLS, SDH, OFC, CCTV and long-term maintenance. Incorporated 2010, Navi Mumbai.",
+    "An immersive journey through SIG-TEL's world: railway signalling and telecommunications engineering — interlocking, level crossings, axle counters, IP-MPLS, SDH, OFC, CCTV and long-term maintenance. Incorporated 2010, Navi Mumbai.",
   alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {
   const projects = await getStore().listProjects();
+  const published = projects.filter((project) => project.published);
 
-  return (
-    <>
-      <Hero />
-
-      <Ticker
-        items={[
-          "Electronic Interlocking",
-          "Level-crossing gates",
-          "Axle counters & BPAC",
-          "Track circuits",
-          "Point machines",
-          "Earthing & surge protection",
-          "IP-MPLS",
-          "SDH transmission",
-          "OFC & HDPE duct",
-          "IP CCTV",
-          "EPABX & VHF radio",
-          "NMS & CAMC",
-        ]}
-      />
-
-      <ChapterIntro />
-
-      {/* a full-bleed photograph between chapters — the camera holds, then moves on */}
-      <RevealPlate
-        src="/images/installation-works.jpg"
-        alt="Crews pulling signalling cable through concrete troughing alongside railway tracks in daylight"
-        eyebrow="Fig. 02 — Cable route, working section"
-        lines={["THE WORK HAPPENS", "WHERE THE SYSTEM", "CANNOT STOP."]}
-      />
-
-      <PlateSection />
-      <ChapterDisciplines />
-      <ChapterProcess />
-
-      {/* project register as gallery */}
-      <section id="projects" className="relative border-t border-line bg-white">
-        <div className="edge section">
-          <EditorialHead
-            mark="05 — Works register"
-            title={["Work on the ground."]}
-            deck="Completed and ongoing works in railway signalling and in telecom networks for railways, pipelines and industry. Filter by discipline or status, then open a case study for scope, approach and documentation."
-            className="pb-10"
-          />
-          <ProjectsEditorial projects={projects} />
-        </div>
-      </section>
-
-      <ChapterPresence projects={projects} />
-      <ChapterCompany />
-      <FinalCta />
-    </>
-  );
+  return <Experience projects={published} />;
 }

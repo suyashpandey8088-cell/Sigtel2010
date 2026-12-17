@@ -48,6 +48,15 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       const target = document.querySelector(href);
       if (!target) return;
       event.preventDefault();
+
+      // The full-screen menu locks the root while it is open; release it before
+      // handing the scroll to Lenis, otherwise the tween is applied to a frozen
+      // document and the anchor click appears to do nothing.
+      if (document.documentElement.style.overflow === "hidden") {
+        document.documentElement.style.overflow = "";
+      }
+      if (lenis.isStopped) lenis.start();
+
       lenis.scrollTo(target as HTMLElement, { offset: -90, duration: 1.2 });
     };
 
