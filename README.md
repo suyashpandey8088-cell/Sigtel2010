@@ -163,6 +163,18 @@ through ffmpeg.
 Full notes, cue sheet, asset pipeline and render commands:
 [`docs/victory-always-reveal.md`](docs/victory-always-reveal.md).
 
+### The immersive experience — `/academy`
+
+A second academy deliverable: an Awwwards-grade, scroll-driven journey through
+the school. Eight acts on one continuous colour field (ink → ivory → crimson →
+orange → crimson → pink → burgundy), a sticky stage per act scrubbed by
+ScrollTrigger, the crest extruded into WebGL, kinetic type, masked imagery, a
+chapter rail, a contextual cursor and an opt-in synthesised score — with no
+scroll hijacking, a complete reduced-motion document, and a simplified mobile
+pass.
+
+[`docs/victory-always-academy.md`](docs/victory-always-academy.md)
+
 ---
 
 ## Routes
@@ -178,6 +190,7 @@ Full notes, cue sheet, asset pipeline and render commands:
 | `/about` | Company story, ways of working, industries served, states |
 | `/contact` | Enquiry form, contact details, FAQs |
 | `/privacy` | Privacy policy |
+| `/academy` | Victory Always Academy — immersive scroll experience (own chrome, eight acts, WebGL crest) |
 | `/reveal` | Victory Always Academy — cinematic logo reveal (dark, full-bleed, outside the site chrome) |
 | `/admin`, `/admin/login` | Dashboard: enquiries, project CRUD, publish/unpublish |
 | `/sitemap.xml`, `/robots.txt` | Generated SEO routes |
