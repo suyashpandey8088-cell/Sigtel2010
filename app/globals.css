@@ -60,6 +60,11 @@
   --header-h: 78px;
 }
 
+html:has(.reveal-page),
+body:has(.reveal-page) {
+  background: #04070a;
+}
+
 @layer base {
   * {
     border-color: var(--line);

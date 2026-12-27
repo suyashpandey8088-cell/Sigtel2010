@@ -27,3 +27,6 @@ yarn-debug.log*
 yarn-error.log*
 .vercel
 *.tsbuildinfo
+
+# reveal film working files (preview stills, score render)
+.preview/

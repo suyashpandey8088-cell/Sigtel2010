@@ -139,6 +139,32 @@ lib/content/infrastructure-3d.ts   component copy + positioning for the live sec
 
 ---
 
+## Victory Always Academy — "The Rise of Excellence"
+
+A separate deliverable lives alongside the SIG-TEL site: a twelve-second, 16:9,
+4K cinematic logo reveal for **Victory Always Academy**, built from the supplied
+crest.
+
+| | |
+| --- | --- |
+| Screening room | `/reveal` (live canvas player, sound, scrub, full screen, 4K still) |
+| 4K master | `public/brand/film/victory-always-academy-4k.mp4` |
+| Web version | `public/brand/film/victory-always-academy-1080p.mp4` |
+| Final frame | `public/brand/film/final-frame-4k.jpg` |
+
+The artwork is never redrawn: it is decomposed into its own parts — gold rim,
+laurel clusters, the VA monogram, all twenty wordmark letters, both stars — and
+the film assembles them. The last beat crossfades to the untouched mark, so the
+held final frame is pixel-exact. `lib/reveal/scene.ts` is the whole film (one
+deterministic timeline, Canvas 2D); `lib/reveal/score.ts` is the original Web
+Audio score. The same scene module renders the MP4 offline at 3840 × 2160
+through ffmpeg.
+
+Full notes, cue sheet, asset pipeline and render commands:
+[`docs/victory-always-reveal.md`](docs/victory-always-reveal.md).
+
+---
+
 ## Routes
 
 | Route | Purpose |
@@ -152,6 +178,7 @@ lib/content/infrastructure-3d.ts   component copy + positioning for the live sec
 | `/about` | Company story, ways of working, industries served, states |
 | `/contact` | Enquiry form, contact details, FAQs |
 | `/privacy` | Privacy policy |
+| `/reveal` | Victory Always Academy — cinematic logo reveal (dark, full-bleed, outside the site chrome) |
 | `/admin`, `/admin/login` | Dashboard: enquiries, project CRUD, publish/unpublish |
 | `/sitemap.xml`, `/robots.txt` | Generated SEO routes |
 
