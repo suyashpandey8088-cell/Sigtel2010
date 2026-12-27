@@ -18,7 +18,7 @@
  *   9.0  impact — restrained low hit, everything blooms
  *   9.5  tail — the chord resolves and lingers to the end
  */
-export const SCORE_DURATION = 12.6;
+export const SCORE_DURATION = 12.2;
 
 type Ctx = BaseAudioContext;
 
@@ -84,8 +84,8 @@ export function buildScore(
   limiter.release.value = 0.25;
   const fade = ctx.createGain();
   fade.gain.setValueAtTime(1, t(0));
-  fade.gain.setValueAtTime(1, t(11.5));
-  fade.gain.linearRampToValueAtTime(0, t(12.55));
+  fade.gain.setValueAtTime(1, t(11.15));
+  fade.gain.linearRampToValueAtTime(0, t(11.98));
   master.connect(fade);
   fade.connect(limiter);
   limiter.connect(destination);
@@ -399,7 +399,7 @@ export function buildScore(
       const og = ctx.createGain();
       og.gain.setValueAtTime(0.0001, t(9.02));
       og.gain.linearRampToValueAtTime(0.05 / (1 + i * 0.5), t(9.12));
-      og.gain.exponentialRampToValueAtTime(0.0001, t(12.3));
+      og.gain.exponentialRampToValueAtTime(0.0001, t(11.7));
       const p = pan(i % 2 ? 0.3 : -0.3);
       o.connect(og);
       og.connect(p);
@@ -411,9 +411,9 @@ export function buildScore(
   }
 
   /* -------------------------------------------------- 5 · the lingering */
-  bell(10.35, 587.33, 0.05, 2.6, 0.0, 2.0);
-  bell(10.5, 880, 0.03, 2.2, 0.22, 2.0);
-  bell(11.2, 1318.5, 0.024, 1.6, -0.25, 2.0);
+  bell(9.95, 587.33, 0.055, 2.0, 0.0, 2.0);
+  bell(10.08, 880, 0.035, 1.8, 0.22, 2.0);
+  bell(10.62, 1318.5, 0.03, 1.3, -0.25, 2.0);
 
   return {
     stop(when: number) {

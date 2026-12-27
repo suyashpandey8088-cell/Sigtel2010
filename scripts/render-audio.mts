@@ -10,7 +10,7 @@
 import fs from "node:fs/promises";
 
 const SR = 48000;
-const DURATION = 12.6;
+const DURATION = 12.1;
 const N = Math.ceil(SR * DURATION);
 
 const dry = { l: new Float32Array(N), r: new Float32Array(N) };
@@ -205,7 +205,7 @@ function pad(opts: {
       x < 8.9 ? 420 + (1280 * (x - 3.3)) / 5.6 : x < 9.2 ? 1700 + 900 * (x - 8.9) / 0.3 : 2600 - 1200 * Math.min(1, (x - 9.2) / 2.2);
     const a = 1 - Math.exp((-TAU * Math.max(120, cutoff)) / SR);
     lp += (raw[k] - lp) * a;
-    const fadeOut = x > 10.6 ? Math.max(0, 1 - (x - 10.6) / 1.95) : 1;
+    const fadeOut = x > 10.2 ? Math.max(0, 1 - (x - 10.2) / 1.7) : 1;
     put(i0 + k, lp * gainEnv(x) * level * fadeOut, 0, 0.55);
   }
 }
@@ -230,7 +230,7 @@ noiseBand({
 // a second air layer that returns for the reveal
 noiseBand({
   t0: 6.4,
-  dur: 6,
+  dur: 5.2,
   f0: 300,
   f1: 900,
   mode: "low",
@@ -317,7 +317,7 @@ wordNotes.forEach((f, i) => {
 });
 
 // 3 · the swell
-pad({ t0: 3.3, t1: 12.55, notes: [73.42, 110, 146.83, 220, 293.66, 370, 440], level: 0.042 });
+pad({ t0: 3.3, t1: 12.4, notes: [73.42, 110, 146.83, 220, 293.66, 370, 440], level: 0.042 });
 noiseBand({
   t0: 7.6,
   dur: 1.8,
@@ -348,7 +348,7 @@ noiseBand({
 [587.33, 880, 1174.66, 1479.98].forEach((f, i) => {
   voice({
     t0: 9.02,
-    dur: 3.3,
+    dur: 2.6,
     f0: f,
     type: "sine",
     attack: 0.1,
@@ -359,9 +359,9 @@ noiseBand({
 });
 
 // 5 · the lingering
-bell(10.35, 587.33, 0.09, 2.6, 0, 2);
-bell(10.5, 880, 0.06, 2.2, 0.22, 2);
-bell(11.2, 1318.5, 0.05, 1.6, -0.25, 2);
+bell(9.95, 587.33, 0.1, 2.0, 0, 2);
+bell(10.08, 880, 0.065, 1.8, 0.22, 2);
+bell(10.62, 1318.5, 0.055, 1.3, -0.25, 2);
 
 /* --------------------------------------------------------- the hall ------ */
 
@@ -407,7 +407,7 @@ const outR = new Float32Array(N);
 let peak = 0;
 for (let i = 0; i < N; i++) {
   const fade = i < SR * 0.05 ? i / (SR * 0.05) : 1;
-  const tail = i > SR * 11.5 ? Math.max(0, 1 - (i - SR * 11.5) / (SR * 1.05)) : 1;
+  const tail = i > SR * 11.2 ? Math.max(0, 1 - (i - SR * 11.2) / (SR * 0.78)) : 1;
   outL[i] = (dry.l[i] + wetL[i] * 0.9) * fade * tail;
   outR[i] = (dry.r[i] + wetR[i] * 0.9) * fade * tail;
   peak = Math.max(peak, Math.abs(outL[i]), Math.abs(outR[i]));
