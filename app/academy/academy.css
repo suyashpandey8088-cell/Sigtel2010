@@ -1848,13 +1848,12 @@
   }
 
   .ac-journey__stage {
-    align-content: center;
     padding-block: clamp(4rem, 9vh, 6rem) clamp(1.5rem, 3vh, 2.5rem);
-    gap: 0.5rem;
   }
 
   .ac-journey__left {
-    height: 30vh;
+    height: 26vh;
+    margin-top: 1.4rem;
   }
 
   .ac-journey__world {
@@ -1897,17 +1896,8 @@
 
   .ac-journey__stage {
     grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    gap: 1rem;
-  }
-
-  .ac-journey__left {
-    height: 46vh;
-  }
-
-  .ac-journey__world {
-    width: 54vmin;
-    height: 54vmin;
+    align-content: start;
+    gap: 0.5rem;
   }
 
   .ac-journey__title {
@@ -1918,8 +1908,6 @@
 
   .ac-journey__right {
     padding-inline: var(--ac-gutter);
-    max-height: 34vh;
-    overflow: hidden;
   }
 
   .ac-courses__head {
@@ -1945,6 +1933,14 @@
   .ac-topbar__chapter,
   .ac-brand__name em {
     display: none;
+  }
+
+  .ac-journey__left {
+    height: 23vh;
+  }
+
+  .ac-mile__copy {
+    font-size: 0.76rem;
   }
 
   .ac-brand__name {

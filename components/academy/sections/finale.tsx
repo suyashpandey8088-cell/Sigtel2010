@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { company } from "@/lib/content/site";
+import { Magnetic } from "../magnetic";
 
 const MARKS = ["✦", "V", "✦", "A", "✦", "V", "✦", "A"];
 
@@ -44,9 +45,11 @@ export function Finale() {
           </h2>
 
           <div className="ac-finale__cta" data-ac="finale-cta">
-            <Link className="ac-button" href="/contact" data-cursor="begin">
-              <span>Begin your victory</span>
-            </Link>
+            <Magnetic strength={0.3} max={14}>
+              <Link className="ac-button" href="/contact" data-cursor="begin">
+                <span>Begin your victory</span>
+              </Link>
+            </Magnetic>
             <small>
               Or write to {company.email} · {company.phone.primary}
             </small>
